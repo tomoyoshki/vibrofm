@@ -1,0 +1,359 @@
+/* VibroFM site style: the Acies-OS documentation style (github.com/acies-os/acies-os, docs/_static/custom.css)
+   on Material for MkDocs. Black on white, one accent (blue, for links); all colors are the --a-* variables. */
+
+/* Fonts: IBM Plex Sans + IBM Plex Mono (SIL Open Font License, see fonts/OFL.txt) */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+/* ------------------------------------------------------------------ palette */
+
+:root, [data-md-color-scheme] {
+  --md-text-font: "IBM Plex Sans";
+  --md-code-font: "IBM Plex Mono";
+  --md-text-font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --md-code-font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --a-bg: #ffffff;
+  --a-fg: #0a0a0a;
+  --a-muted: #52525b;
+  --a-subtle: #3f3f46;
+  --a-border: #e4e4e7;
+  --a-panel: #fafafa;
+  --a-code-bg: #f1f1f2;
+  --a-code-border: #e4e4e7;
+  --a-block-bg: #f6f6f7;
+  --a-block-fg: #0a0a0a;
+  --a-link: #0047ff;
+  --a-link-hover: #002fa8;
+
+  /* diagrams (docs/scripts/diagrams.py): fill and outline of each kind of box */
+  --d-seismic: #e6edff;   --d-seismic-line: #0047ff;
+  --d-acoustic: #ffeee3;  --d-acoustic-line: #e8590c;
+  --d-shared: #e0f4f1;    --d-shared-line: #0d9488;
+  --d-head: #f6f6f7;      --d-head-line: #a1a1aa;
+  --d-arrow: #71717a;
+
+  /* code: github-light-high-contrast */
+  --md-code-hl-keyword-color: #a0111f;
+  --md-code-hl-string-color: #023b95;
+  --md-code-hl-comment-color: #66707b;
+  --md-code-hl-function-color: #622cbc;
+  --md-code-hl-number-color: #702c00;
+  --md-code-hl-constant-color: #023b95;
+  --md-code-hl-special-color: #702c00;
+  --md-code-hl-variable-color: #702c00;
+  --md-code-hl-operator-color: #24292f;
+}
+
+[data-md-color-scheme="slate"] {   /* a soft gray, lighter than Acies-OS's near-black */
+  --a-bg: #222327;
+  --a-fg: #e8e8ec;
+  --a-muted: #acacb6;
+  --a-subtle: #d0d0d7;
+  --a-border: #3a3b41;
+  --a-panel: #292a2f;
+  --a-code-bg: #303137;
+  --a-code-border: #43444c;
+  --a-block-bg: #2a2c32;
+  --a-block-fg: #e6edf3;
+  --a-link: #7ea8ff;
+  --a-link-hover: #a3c1ff;
+
+  --d-seismic: #313b52;   --d-seismic-line: #6089df;
+  --d-acoustic: #4c3c35;  --d-acoustic-line: #d58c61;
+  --d-shared: #2a4444;    --d-shared-line: #46b0a2;
+  --d-head: #2c2d31;      --d-head-line: #8e8e96;
+  --d-arrow: #acacb6;
+
+  /* code: github-dark */
+  --md-code-hl-keyword-color: #ff7b72;
+  --md-code-hl-string-color: #a5d6ff;
+  --md-code-hl-comment-color: #9aa3ad;
+  --md-code-hl-function-color: #d2a8ff;
+  --md-code-hl-number-color: #a5d6ff;
+  --md-code-hl-constant-color: #79c0ff;
+  --md-code-hl-special-color: #79c0ff;
+  --md-code-hl-variable-color: #79c0ff;
+  --md-code-hl-operator-color: #ff7b72;
+}
+
+[data-md-color-scheme] {
+  --md-default-bg-color: var(--a-bg);
+  --md-default-fg-color: var(--a-fg);
+  --md-default-fg-color--light: var(--a-muted);
+  --md-primary-fg-color: var(--a-bg);   /* header background */
+  --md-primary-bg-color: var(--a-fg);   /* header text and icons */
+  --md-accent-fg-color: var(--a-link-hover);
+  --md-typeset-a-color: var(--a-link);
+  --md-typeset-color: var(--a-fg);
+  --md-code-bg-color: var(--a-block-bg);
+  --md-code-fg-color: var(--a-block-fg);
+  --md-code-hl-name-color: var(--a-block-fg);
+  --md-code-hl-punctuation-color: var(--a-block-fg);
+  --md-code-hl-generic-color: var(--a-block-fg);
+}
+
+/* ------------------------------------------------------------------ layout: a centered block of three columns */
+
+html { font-size: 125% !important; }   /* 1rem = 20px at every width; the sizes below are Acies-OS's, divided by 20px */
+.md-grid { max-width: 72rem; }
+.md-main__inner { margin-top: 0; padding-inline: 0.8rem; }
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { width: 12.8rem; margin-left: -1.4rem; }
+  .md-sidebar--secondary { width: 12rem; }
+  .md-content__inner { max-width: 40rem; padding: 0.6rem 0 2rem; }
+  [dir="ltr"] .md-sidebar--primary:not([hidden]) ~ .md-content > .md-content__inner { margin-left: clamp(1.2rem, calc(10vw - 3.4rem), 4.6rem); margin-right: 1.2rem; }
+  .md-sidebar--primary[hidden] ~ .md-content > .md-content__inner { margin-inline: auto; padding-top: 1.6rem; }   /* home page */
+  .md-sidebar { top: 3.2rem; }
+  .md-sidebar__scrollwrap { margin-top: 1rem; }
+}
+.md-content__inner::before { display: none; }
+
+/* ------------------------------------------------------------------ header: name left, search and theme right */
+
+.md-header, .md-header--shadow { box-shadow: none; border-bottom: 1px solid var(--a-border); }
+.md-header__inner { height: 3.2rem; padding-inline: 0.8rem; }
+.md-header__button.md-logo, .md-header__source { display: none; }
+.md-header__title { margin-left: 0.4rem !important; height: 3.2rem; line-height: 3.2rem; }
+.md-header__topic:first-child { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+@media screen and (min-width: 76.25em) {
+  .md-header__title { margin-left: 0 !important; }
+  .md-header__title--active .md-header__topic { opacity: 1; transform: none; }   /* keep the site name while scrolling */
+  .md-header__title--active .md-header__topic + .md-header__topic { opacity: 0; }
+}
+@media screen and (min-width: 60em) {
+  .md-header__option { order: 3; margin-left: 0.5rem; }
+  .md-search__inner { width: 12rem; padding: 0; }
+  .md-search__form { height: 1.9rem; background: var(--a-bg); border: 1px solid var(--a-border); border-radius: 0.4rem; box-shadow: none !important; }
+  .md-search__form:hover { background: var(--a-bg); border-color: var(--a-fg); }
+  .md-search__input { font-size: 0.72rem; padding-left: 2rem !important; }
+  .md-search__input, .md-search__input::placeholder { color: var(--a-fg); }
+  .md-search__icon[for="__search"] { top: 0.35rem; left: 0.5rem; color: var(--a-fg); }
+  .md-search__icon svg { height: 1rem; width: 1rem; }
+  .md-search__output { border: 1px solid var(--a-border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18) !important; }
+}
+.md-search__overlay { backdrop-filter: none; }
+
+/* ------------------------------------------------------------------ left sidebar: plain, the current page marked by a bar */
+
+.md-nav { font-size: 0.76rem; line-height: 1.5; }
+.md-nav__link { color: var(--a-subtle); margin-top: 0; padding: 0.24rem 0.6rem; }
+.md-nav__link:is(:hover, :focus) { color: var(--a-fg) !important; text-decoration: underline; text-underline-offset: 3px; }
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title { display: none; }   /* the site name above the list repeats the header */
+  .md-nav--primary .md-nav__list { padding: 0; }
+  .md-nav--primary .md-nav__item { padding: 0 !important; }
+
+  /* categories: bold, with an arrow; a click folds or unfolds the pages below */
+  .md-nav--primary > .md-nav__list > .md-nav__item { margin-top: 0.3rem; }
+  .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link { color: var(--a-fg); font-weight: 600; }
+  .md-nav--primary .md-nav__item--nested > .md-nav__link:is(:hover, :focus) { text-decoration: none; }
+  .md-nav--primary .md-nav__item--nested > .md-nav__link .md-nav__icon { color: var(--a-muted); }
+  .md-nav--primary .md-nav__item--nested > .md-nav__link:hover .md-nav__icon { color: var(--a-fg); background: transparent; }
+  .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list { margin-left: 0.6rem; border-left: 1px solid var(--a-border); }
+  .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list > :last-child { margin-bottom: 0.4rem; }   /* inside, so a folded category takes no room */
+}
+.md-nav--primary .md-nav__link--active { color: var(--a-fg); font-weight: 600; box-shadow: inset 2px 0 0 var(--a-fg); }
+
+/* the drawer on small screens */
+@media screen and (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__title { background: var(--a-bg) !important; color: var(--a-fg) !important; border-bottom: 1px solid var(--a-border); box-shadow: none; font-weight: 600; }
+  .md-nav--primary .md-nav__title .md-logo, .md-nav__source { display: none; }
+  .md-nav--primary .md-nav__link { padding: 0.6rem 0.8rem; margin: 0; color: var(--a-subtle); }
+  .md-nav--primary .md-nav__link--active, .md-nav--primary .md-nav__item--active > .md-nav__link { color: var(--a-fg) !important; }
+  .md-nav--primary .md-nav__item { border-color: var(--a-border); }
+}
+
+/* ------------------------------------------------------------------ right sidebar: on this page */
+
+.md-nav--secondary { font-size: 0.68rem; }
+.md-nav--secondary > .md-nav__title { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--a-muted); box-shadow: none; background: transparent; padding-left: 0.6rem; }
+.md-nav--secondary .md-nav__link { color: var(--a-muted); padding: 0.15rem 0.6rem; }
+.md-nav--secondary .md-nav__list, .md-nav--secondary .md-nav__item { padding: 0 !important; }
+.md-nav--secondary .md-nav { font-size: inherit; margin: 0 !important; }
+.md-nav--secondary .md-nav .md-nav__link { padding-left: 1.2rem; }
+.md-nav--secondary .md-nav__link { margin: 0 !important; }
+.md-nav--secondary .md-nav__link--active { color: var(--a-fg); font-weight: 600; box-shadow: inset 2px 0 0 var(--a-fg); }
+
+/* ------------------------------------------------------------------ text */
+
+body { -webkit-font-smoothing: antialiased; }
+.md-path { margin: 0.6rem 0 0; padding: 0; font-size: 0.64rem; color: var(--a-muted); font-weight: 600; }
+.md-path__list { padding: 0; margin: 0; }
+.md-path__link { color: var(--a-muted); }
+.md-typeset { font-size: 0.85rem; line-height: 1.65; color: var(--a-fg); }
+.md-typeset :is(h1, h2, h3, h4) { color: var(--a-fg); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.md-typeset h1 { font-size: 1.68rem; margin: 1.6rem 0 1rem; }
+.md-typeset h2 { font-size: 1.16rem; margin: 2.2rem 0 0.8rem; padding-top: 1rem; border-top: 1px solid var(--a-border); }
+.md-typeset h3 { font-size: 0.92rem; margin: 1.6rem 0 0.6rem; }
+.md-typeset h4 { font-size: 0.8rem; text-transform: none; }
+.md-typeset hr { border-bottom: 1px solid var(--a-border); margin: 2.2rem 0; }
+.md-typeset hr + h2 { border-top: none; padding-top: 0; margin-top: 0; }
+.md-typeset strong { font-weight: 700; color: inherit; }
+
+/* links: blue and underlined */
+.md-typeset a { color: var(--a-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.md-typeset a:is(:hover, :focus) { color: var(--a-link-hover); text-decoration-thickness: 2px; }
+.md-typeset a:is(.headerlink, .md-path__link, .md-content__button, .md-clipboard, .md-annotation__index) { text-decoration: none; }
+.md-typeset a code { color: inherit; }
+.md-typeset :is(h1, h2, h3, h4) :is(a, code, a code) { color: inherit; text-decoration: none; }
+
+/* inline code */
+.md-typeset :not(pre) > code {
+  color: var(--a-fg); background: var(--a-code-bg); border: 1px solid var(--a-code-border);
+  border-radius: 4px; padding: 0.05em 0.35em; font-size: 0.86em; word-break: normal; overflow-wrap: break-word; box-shadow: none;
+}
+.md-typeset a > code { color: var(--a-link); }
+.md-typeset :is(h1, h2, h3, h4) code { background: none; border: none; padding: 0; font-size: 0.95em; }
+
+/* tables: ruled rows, no boxes */
+.md-typeset__scrollwrap { margin: 0.8rem 0; }
+.md-typeset__table { display: block; padding: 0; margin: 0; }
+.md-typeset table:not([class]) { display: table; width: 100%; font-size: 0.74rem; border: none; border-radius: 0; box-shadow: none; background: transparent; }
+.md-typeset table:not([class]) :is(th, td) { min-width: 0; padding: 0.55rem 0.6rem; vertical-align: top; border-top: none; border-bottom: 1px solid var(--a-border); }
+.md-typeset table:not([class]) th { color: var(--a-fg); font-weight: 600; border-bottom: 2px solid var(--a-fg); }
+.md-typeset table:not([class]) tbody tr:hover { background: var(--a-panel); box-shadow: none; }
+
+/* blockquotes (the TODO notes) and admonitions: a strong left rule, no color */
+[dir] .md-typeset blockquote, [dir] .md-typeset .admonition {
+  border: 1px solid var(--a-border); border-left: 4px solid var(--a-fg); border-radius: 4px; box-shadow: none;
+  background: var(--a-panel); color: var(--a-fg); padding: 0.6rem 0.9rem; margin: 1.2rem 0;
+}
+.md-typeset blockquote > :first-child { margin-top: 0; }
+.md-typeset blockquote > :last-child { margin-bottom: 0; }
+
+/* ------------------------------------------------------------------ code blocks */
+
+.md-typeset pre > code {
+  background: var(--a-block-bg); border: 1px solid var(--a-border); border-radius: 8px;
+  padding: 0.8rem 0.92rem; font-size: 0.69rem; line-height: 1.55;
+}
+.md-typeset .highlight .o, .md-typeset .highlight .ow { font-weight: normal; }
+.md-typeset .highlighttable { border: 1px solid var(--a-border); border-radius: 8px; background: var(--a-block-bg); }
+.md-typeset .highlighttable pre > code { border: none; }
+.md-typeset .highlighttable .linenos { padding: 0.8rem 0 0.8rem 0.6rem; font-size: 0.69rem; }
+.md-typeset .highlighttable .linenos .linenodiv { padding: 0; }
+.md-typeset .highlighttable .linenos .linenodiv :is(pre, span, a) { padding-block: 0; }
+.md-typeset .highlighttable .linenos .linenodiv pre { line-height: 1.55; font-size: inherit; margin: 0; padding: 0; }
+.md-typeset .highlighttable .linenos a { color: var(--a-muted); text-decoration: none; }
+
+@media screen and (max-width: 44.984375em) {   /* keep the box inside the text column on phones */
+  .md-typeset .md-content__inner > .highlight, .md-content__inner.md-typeset > .highlight, .md-content__inner.md-typeset > pre { margin-inline: 0; }
+  .md-content__inner.md-typeset > .highlight > pre > code { border-radius: 8px; }
+}
+[data-md-color-scheme] { --md-code-bg-color--light: transparent; --md-code-bg-color--lighter: transparent; }
+:is(.md-code__button, .md-clipboard) { color: var(--a-muted); opacity: 0.5; }
+@media (hover: hover) { .highlight:not(:hover) :is(.md-code__button, .md-clipboard):not(:focus) { opacity: 0; } }   /* with a mouse: on hover only */
+:hover > * > .md-code__button, .md-code__button:is(:hover, :focus), :hover > .md-clipboard, .md-clipboard:is(:hover, :focus) { color: var(--a-fg); opacity: 1; }
+
+/* collapsed blocks ("Source code" in the API reference) */
+.md-typeset details { background: var(--a-panel); border: 1px solid var(--a-border) !important; border-radius: 4px; box-shadow: none; padding: 0 0.6rem !important; color: var(--a-fg); font-size: 0.74rem; overflow: hidden; }
+.md-typeset details > summary { background: transparent !important; border: none; font-weight: 600; margin: 0 -0.6rem; outline-offset: -2px; }
+.md-typeset details > summary::before { background-color: var(--a-muted) !important; }
+
+/* function calls (marked by javascripts/function_calls.js) get the function color; module names stay plain */
+.md-typeset .highlight .vf-call, .md-content .jupyter-wrapper .highlight-ipynb .vf-call { color: var(--md-code-hl-function-color); }
+.md-typeset .highlight .nn, .md-content .jupyter-wrapper .highlight-ipynb .nn { color: var(--md-code-fg-color); }
+
+/* ------------------------------------------------------------------ diagrams and figures */
+
+/* SVGs made by docs/scripts/diagrams.py. docs/hooks.py puts them into the notebook pages, so their text is page
+   text and their colors follow the theme. 800 units wide, as the text column. */
+.diagram-box { overflow-x: auto; margin: 0.8rem 0; }
+.diagram { display: block; width: 80%; min-width: 31rem; margin-inline: auto; height: auto; }   /* each SVG sets its own width (80% or 100%); on phones it scrolls instead of shrinking */
+.diagram text { font-family: var(--md-text-font-family); font-size: 17px; font-weight: 400; fill: var(--a-fg); dominant-baseline: central; text-anchor: middle; }
+.diagram .d-small { font-size: 15px; fill: var(--a-muted); }
+.diagram .d-bold { font-weight: 600; }
+.diagram .d-start { text-anchor: start; }
+.diagram .d-end { text-anchor: end; }
+.diagram .d-arrow { stroke: var(--d-arrow); stroke-width: 1.6; fill: none; }
+.diagram .d-tip { fill: var(--d-arrow); }
+.diagram .d-dash { stroke: var(--a-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.diagram .d-seismic { fill: var(--d-seismic); stroke: var(--d-seismic-line); stroke-width: 1.5; }
+.diagram .d-acoustic { fill: var(--d-acoustic); stroke: var(--d-acoustic-line); stroke-width: 1.5; }
+.diagram .d-shared { fill: var(--d-shared); stroke: var(--d-shared-line); stroke-width: 1.5; }
+.diagram .d-head { fill: var(--d-head); stroke: var(--d-head-line); stroke-width: 1.5; }
+/* notebook 4's diagrams: a slot that any encoder or objective plugs into, the cards of the choices, and their icons */
+.diagram .d-slot { fill: none; stroke: var(--d-head-line); stroke-width: 1.8; stroke-dasharray: 8 6; }
+.diagram .d-card { fill: var(--d-head); stroke: var(--d-head-line); stroke-width: 1.2; }
+.diagram .d-arrow-dash { stroke-dasharray: 5 5; }
+.diagram .d-line-shared { fill: none; stroke: var(--d-shared-line); stroke-width: 1.6; }
+.diagram .d-line-muted { fill: none; stroke: var(--d-head-line); stroke-width: 1.4; }
+.diagram .d-empty { fill: none; stroke: var(--d-head-line); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.diagram .d-dot-shared { fill: var(--d-shared-line); }
+.diagram .d-dot-muted { fill: var(--d-head-line); }
+.diagram .d-plus { stroke: var(--d-head-line); stroke-width: 4; stroke-linecap: round; }
+
+/* figures in the middle of the text column, with their captions (a paragraph in italics right below a figure) */
+.md-typeset img { display: block; margin-inline: auto; }
+.md-content .jupyter-wrapper .jp-OutputArea-output.jp-RenderedImage { display: flex; justify-content: center; }
+.md-typeset p:has(> img:only-child) + p:has(> em:first-child) { text-align: center; text-wrap: balance; }
+
+/* the other figures are pictures on white: rounded cards in the dark theme */
+[data-md-color-scheme="slate"] .md-content img { border-radius: 8px; }
+
+/* ------------------------------------------------------------------ previous / next, footer */
+
+.md-footer { background: var(--a-bg); color: var(--a-muted); }
+.md-footer__inner { max-width: 72rem; }
+.md-footer__link { opacity: 1 !important; color: var(--a-fg); }
+.md-footer__title { font-size: 0.8rem; font-weight: 600; background: none; }
+.md-footer__direction { color: var(--a-muted); opacity: 1; font-size: 0.68rem; font-weight: 400; }
+.md-footer-meta { background: var(--a-bg); }
+.md-typeset .md-footer-meta__inner, .md-footer-meta.md-typeset a, .md-copyright { color: var(--a-muted) !important; font-size: 0.64rem; }
+.md-top { background: var(--a-fg); color: var(--a-bg); box-shadow: none; }
+.md-top:hover { background: var(--a-fg) !important; color: var(--a-bg) !important; }
+
+/* ------------------------------------------------------------------ notebooks (mkdocs-jupyter) */
+
+/* Same fonts and code colors as the other pages. The extra .md-content makes these rules win over the
+   styles mkdocs-jupyter puts in each page. */
+[data-md-color-scheme] .md-content .jupyter-wrapper {
+  --jp-content-font-family: var(--md-text-font-family);
+  --jp-code-font-family: var(--md-code-font-family);
+  --jp-code-font-size: 0.69rem;
+  --jp-code-line-height: 1.55;
+  --jp-cell-editor-background: var(--a-block-bg);
+  --jp-cell-editor-border-color: var(--a-border);
+  --jp-notebook-padding: 0;
+  --jp-mirror-editor-variable-color: var(--md-code-fg-color);
+  --jp-mirror-editor-variable-2-color: var(--md-code-fg-color);
+  --jp-mirror-editor-variable-3-color: var(--md-code-fg-color);
+  --jp-mirror-editor-property-color: var(--md-code-fg-color);
+  --jp-mirror-editor-qualifier-color: var(--md-code-fg-color);
+  --jp-mirror-editor-operator-color: var(--md-code-hl-operator-color);
+  --jp-mirror-editor-punctuation-color: var(--md-code-fg-color);
+  --jp-mirror-editor-bracket-color: var(--md-code-fg-color);
+  --jp-mirror-editor-keyword-color: var(--md-code-hl-keyword-color);
+  --jp-mirror-editor-string-color: var(--md-code-hl-string-color);
+  --jp-mirror-editor-string-2-color: var(--md-code-hl-string-color);
+  --jp-mirror-editor-comment-color: var(--md-code-hl-comment-color);
+  --jp-mirror-editor-def-color: var(--md-code-hl-function-color);
+  --jp-mirror-editor-number-color: var(--md-code-hl-number-color);
+  --jp-mirror-editor-atom-color: var(--md-code-hl-constant-color);
+  --jp-mirror-editor-builtin-color: var(--md-code-hl-special-color);
+  --jp-mirror-editor-meta-color: var(--md-code-hl-special-color);
+  --jp-mirror-editor-attribute-color: var(--md-code-hl-special-color);
+}
+.md-content .jupyter-wrapper .jp-Notebook, .md-content .jupyter-wrapper .jp-Cell { padding-inline: 0 !important; }
+.md-content .jupyter-wrapper .jp-Notebook { padding-top: 0; }
+.md-content .jupyter-wrapper .jp-InputPrompt, .md-content .jupyter-wrapper .jp-OutputPrompt, .md-content .jupyter-wrapper .jp-Collapser { display: none !important; }
+.md-content .jupyter-wrapper .jp-InputArea-editor { border-radius: 8px; }
+.md-content .jupyter-wrapper .jp-CodeCell .highlight-ipynb pre { padding: 0.7rem 0.92rem !important; }
+.md-content .jupyter-wrapper .highlight-ipynb :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .o, .ow) { font-weight: normal; }
+.md-content .jupyter-wrapper .jp-RenderedMarkdown { padding: 0; }
+.md-content .jupyter-wrapper .jp-RenderedMarkdown table { margin: 0.4rem 0 1rem; }
+.md-content .jupyter-wrapper .jp-OutputArea-output pre { padding: 0.3rem 0.92rem; }
+
+/* code blocks inside notebook markdown cells (e.g. a command-line example) */
+.md-content .jupyter-wrapper .jp-RenderedMarkdown .highlight pre {
+  font-size: 0.69rem; line-height: 1.55; color: var(--md-code-fg-color); background: var(--a-block-bg);
+  border: 1px solid var(--a-border); border-radius: 8px; padding: 0.8rem 0.92rem; overflow-x: auto;
+}

@@ -1,0 +1,241 @@
+# data paths: placeholders. Put your own in data/MOD.local.yaml, which overrides this file
+# and is not tracked by git (see the README).
+pretrain_index_file: /path/to/MOD/pretrain_index.txt
+vehicle_classification:
+        class_names: ["Polaris", "Warhog", "Truck", "motor", "tesla", "mustang", "walk"]
+        default:
+                num_classes: 7
+                train_index_file: /path/to/MOD/train_index.txt 
+                val_index_file: /path/to/MOD/val_index.txt
+                test_index_file: /path/to/MOD/test_index.txt
+
+        mod:
+                train_index_file: /path/to/MOD/train_index.txt 
+                val_index_file: /path/to/MOD/val_index.txt
+                test_index_file: /path/to/MOD/test_index.txt
+                num_classes: 7
+                distance_threshold: 35
+
+        ict2024:  # ICT, 2024-03-29: windows made by vibrofm.data.preprocess (see docs/datasets.md)
+                train_index_file: /path/to/2024-03-29-ICT/indices/train_index.txt
+                val_index_file: /path/to/2024-03-29-ICT/indices/val_index.txt
+                test_index_file: /path/to/2024-03-29-ICT/indices/val_index.txt
+                parser: site
+                distance_threshold: 15  # keep only windows closer than this (m) to the vehicle
+                num_classes: 4  # the 4 vehicles
+                label_dict:
+                        gle350: 0
+                        miata: 1
+                        cx30: 2
+                        mustang: 3
+
+        field2026:  # Field site 2026: windows made by vibrofm.data.preprocess (see docs/datasets.md)
+                train_index_file: /path/to/2026-04-14-Field-Site/indices/train_index.txt
+                val_index_file: /path/to/2026-04-14-Field-Site/indices/val_index.txt
+                test_index_file: /path/to/2026-04-14-Field-Site/indices/test_index.txt
+                parser: site
+                distance_threshold: 25  # keep only windows closer than this (m) to the vehicle
+                raw_dir: /path/to/raw/2026-04-14-Field-Site/raw  # raw recordings, read by the Appendix 1 notebook
+                num_classes: 2  # the 2 vehicles
+                label_dict:
+                        wagoneer: 0
+                        kona: 1
+
+# Segments
+num_segments: 10
+
+# Locations 
+location_names: ["shake"]
+
+# Modality names
+modality_names: ["seismic", "audio"]
+
+# Location modalities
+loc_mod_in_freq_channels:
+        shake:
+                audio: 2
+                seismic: 2
+loc_mod_spectrum_len:
+        shake:
+                audio: 1600
+                seismic: 20
+
+# For sequence-based contrastive learning 
+seq_len: 4
+
+
+SwinTransformer:
+        dropout_ratio: 0.2
+        drop_path_rate: 0.1
+        attn_drop_rate: 0.2
+        # loc mod freq feature
+        in_stride:
+                audio: 1
+                seismic: 1
+        # single modality
+        time_freq_out_channels: 64
+        time_freq_head_num: 4
+        time_freq_block_num: 
+                audio: [2, 2, 4]
+                seismic: [2, 2, 4]
+        # features per modality
+        loc_out_channels: 256
+        # SwinTransformer configs
+        window_size: 
+                audio: [3, 3] 
+                seismic: [3, 3] 
+        APE: False
+        patch_size:
+                freq:
+                        audio: [1, 40]
+                        seismic: [1, 1]
+        # FC layer
+        fc_dim: 512
+        pretrained_head: "linear"
+        # Optimizer config
+        optimizer:
+                name: "AdamW"
+                start_lr: 0.0001
+                warmup_lr: 0.000001
+                min_lr: 0.0000001
+                weight_decay: 0.05
+        # LR scheduler
+        lr_scheduler:
+                name: "cosine"
+                warmup_prefix: True
+                warmup_epochs: 0
+                train_epochs: 500
+                decay_epochs: 100
+                decay_rate: 0.2
+        # Data Augmenters:
+        fixed_augmenters:
+                time_augmenters: ["no"]
+                freq_augmenters: ["phase_shift"]
+
+FOCAL:
+        emb_dim: 256
+        temperature: 
+                SwinTransformer: 0.07
+                SimpleCNN: 0.07
+        inter_rank_margin: 1
+        shared_contrastive_loss_weight: 1
+        private_contrastive_loss_weight: 1
+        orthogonal_loss_weight: 3
+        rank_loss_weight: 5
+        # Pre training  
+        pretrain_optimizer:
+                name: "AdamW"
+                start_lr: 0.001
+                warmup_lr: 0.000001
+                min_lr: 0.0000001
+                weight_decay: 0.05
+        pretrain_lr_scheduler:
+                name: "cosine"
+                warmup_prefix: True
+                warmup_epochs: 0
+                train_epochs: 6000
+                decay_epochs: 500
+                decay_rate: 0.2
+        # Fine tuning 
+        finetune_optimizer:
+                name: "Adam"
+                start_lr: 0.001  # a linear head on frozen features can learn fast
+                warmup_lr: 0.000001
+                min_lr: 0.000001
+                weight_decay:  
+                        SwinTransformer: 0.005
+                        SimpleCNN: 0.005
+        finetune_lr_scheduler:
+                name: "cosine"
+                warmup_prefix: True
+                warmup_epochs: 0
+                train_epochs: 200
+                decay_epochs: 50
+                decay_rate: 0.2
+        # Augmenters
+        random_augmenters:
+                time_augmenters: [permutation, negation, time_warp, horizontal_flip, mag_warp, scaling]
+                freq_augmenters: ["phase_shift"]
+
+# Notebook 4 ("Make it your own") and the guides in docs/guides: a small CNN backbone and the
+# SimCLR objective. Their code lives in the notebook, which registers them for its session.
+SimpleCNN:
+        modality_dim: 128  # size of each modality's feature
+        channels: 16
+        # Supervised training (learn_framework "no")
+        optimizer:
+                name: "AdamW"
+                start_lr: 0.001
+                warmup_lr: 0.000001
+                min_lr: 0.0000001
+                weight_decay: 0.05
+        lr_scheduler:
+                name: "cosine"
+                warmup_prefix: True
+                warmup_epochs: 0
+                train_epochs: 100
+                decay_epochs: 50
+                decay_rate: 0.2
+        fixed_augmenters:
+                time_augmenters: ["no"]
+                freq_augmenters: ["phase_shift"]
+
+SimCLR:
+        emb_dim: 128
+        temperature: 0.1
+        pretrain_optimizer:
+                name: "AdamW"
+                start_lr: 0.001
+                warmup_lr: 0.000001
+                min_lr: 0.0000001
+                weight_decay: 0.05
+        pretrain_lr_scheduler:
+                name: "cosine"
+                warmup_prefix: True
+                warmup_epochs: 0
+                train_epochs: 1000
+                decay_epochs: 500
+                decay_rate: 0.2
+        finetune_optimizer:
+                name: "Adam"
+                start_lr: 0.001
+                warmup_lr: 0.000001
+                min_lr: 0.000001
+                weight_decay: 0.005
+        finetune_lr_scheduler:
+                name: "cosine"
+                warmup_prefix: True
+                warmup_epochs: 0
+                train_epochs: 200
+                decay_epochs: 50
+                decay_rate: 0.2
+        random_augmenters:
+                time_augmenters: [permutation, negation, time_warp, horizontal_flip, mag_warp, scaling]
+                freq_augmenters: ["phase_shift"]
+
+# Data Augmenter Configs 
+permutation:
+        prob: 0.5
+
+scaling:
+        prob: 0.5
+        std: 0.2
+
+time_warp:
+        prob: 0.5
+        magnitude: 0.2
+        order: 6
+
+mag_warp:
+        prob: 0.5
+        magnitude: 0.05
+        order: 4
+
+negation:
+        prob: 0.5
+
+phase_shift:
+        prob: 0.5 
+
+horizontal_flip:
+        prob: 0.5

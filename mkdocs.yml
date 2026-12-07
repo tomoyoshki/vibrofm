@@ -1,0 +1,131 @@
+# Documentation website.
+#   pip install -e ".[docs]"
+#   mkdocs serve      # preview at http://127.0.0.1:8000 (just docs)
+#   mkdocs serve -a 0.0.0.0:8000   # for other machines on the network (just docs-server)
+#   mkdocs build      # static site in site/
+site_name: VibroFM
+site_description: Multi-modal (seismic + acoustic) vehicle classification with FOCAL pretraining
+site_url: https://tomoyoshki.github.io/vibrofm/   # GitHub Pages address; the 404 page needs it
+repo_url: https://github.com/tomoyoshki/vibrofm
+repo_name: tomoyoshki/vibrofm
+edit_uri: edit/main/docs/
+
+extra:
+  source_ref: main   # branch that "source" links in the pages point to (see docs/hooks.py)
+
+docs_dir: docs
+exclude_docs: |
+  hooks.py
+  scripts/
+
+hooks:
+  - docs/hooks.py
+
+extra_css:
+  - stylesheets/extra.css   # site style (the Acies-OS look): fonts, colors, sidebars, code blocks
+
+extra_javascript:
+  - javascripts/function_calls.js   # colors function calls in code blocks
+
+theme:
+  name: material
+  features:
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+    - search.highlight
+  font: false   # IBM Plex, from docs/stylesheets/fonts (see extra.css)
+  palette:   # colors are custom, defined in docs/stylesheets/extra.css
+    - media: "(prefers-color-scheme)"   # follow the reader's system setting
+      primary: custom
+      accent: custom
+      toggle:
+        icon: fontawesome/solid/circle-half-stroke
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: fontawesome/solid/sun
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: fontawesome/solid/moon
+        name: Follow the system setting
+
+nav:   # each category folds and unfolds in the sidebar; the current page's is open
+  - Home: README.md
+  - Tutorial:
+      - 1. Data: notebooks/01_data.ipynb
+      - 2. Pretrain: notebooks/02_pretrain.ipynb
+      - 3. Finetune and test: notebooks/03_finetune_and_test.ipynb
+      - 4. Make it your own: notebooks/04_make_it_your_own.ipynb
+  - Under the hood:
+      - Framework overview: framework.md
+      - Data: data.md
+      - Datasets: datasets.md
+      - Models: models.md
+      - Objectives: objectives.md
+      - Engine: engine.md
+  - Appendices:
+      - Appendix 1. Bring your own data: notebooks/appendix/A1_bring_your_own_data.ipynb
+      - Appendix 2. Data pipeline: notebooks/appendix/A2_data_pipeline.ipynb
+      - Appendix 3. Pretraining in detail: notebooks/appendix/A3_pretraining_in_detail.ipynb
+  - Extend:
+      - Add a backbone: guides/new_backbone.md
+      - Add a self-supervised objective: guides/new_objective.md
+  - API reference:
+      - Overview: api/index.md
+      - vibrofm.config: api/config.md
+      - vibrofm.data: api/data.md
+      - vibrofm.models: api/models.md
+      - vibrofm.objectives: api/objectives.md
+      - vibrofm.engine: api/engine.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      title: On this page
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+plugins:
+  - search
+  - mkdocs-jupyter:
+      include: ["notebooks/*.ipynb", "notebooks/appendix/*.ipynb"]
+      execute: false
+      include_source: true
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: google
+            docstring_options:
+              warn_missing_types: false
+            show_root_heading: true
+            show_root_full_path: false
+            show_source: true
+            members_order: source
+            merge_init_into_class: true
+            separate_signature: true
+            filters: ["!^_"]
+            heading_level: 2
+
+validation:
+  links:
+    anchors: warn

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibrofm"
+version = "0.1.0"
+description = "Multi-modal (seismic + acoustic) vehicle classification with FOCAL pretraining and a Swin Transformer backbone"
+readme = "README.md"
+requires-python = ">=3.10"
+# Pinned dependencies live in requirements.txt (pip install -r requirements.txt).
+
+[project.optional-dependencies]
+# Documentation website (mkdocs.yml): pip install -e ".[docs]"
+# mkdocs<2: MkDocs 2.0 drops the plugin system. pymdown-extensions<12: mkdocstrings 1.0 breaks with 12.x.
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5", "mkdocstrings[python]>=0.26", "mkdocs-jupyter>=0.25", "pymdown-extensions<12"]
+
+[tool.setuptools.packages.find]
+include = ["vibrofm*"]
+
+[tool.setuptools.package-data]
+"vibrofm.utils" = ["fonts/*"]   # for the plots (vibrofm/utils/plot_style.py)
