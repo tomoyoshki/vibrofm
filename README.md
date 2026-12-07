@@ -37,7 +37,8 @@ Optionally install [just](https://github.com/casey/just) for the short `just` co
 
 ## Data
 
-Download the datasets and the reference weights from [Box](https://uofi.box.com/s/hoo9vb35i348fv6z7rcpcn19ztqvma3v). Each data archive unpacks into its own folder. Unzip the ones you need into one folder, for example `/your/data`:
+
+Download the datasets and the reference weights from [Box](https://uofi.box.com/s/63zoq1j7b4vysxrshtt9pfon3r3gwc11). Each data archive unpacks into its own folder. Unzip the ones you need into one folder, for example `/your/data`:
 
 | Archive | Size | Contents | Needed for |
 |---|---|---|---|
